@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Carina Oliveira — Fotografia de Casamentos</title>
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- AOS (scroll animations) -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+        />
+
+        <style>
+            /* ─── RESET & BASE ─────────────────────────────────────────── */
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            :root {
+                --black: #0d0d0d;
+                --white: #f7f4ef;
+                --gold: #c9a84c;
+                --gold-lt: #e8d5a0;
+                --gray: #1e1e1e;
+                --muted: #888;
+                --font-serif: "Cormorant Garamond", serif;
+                --font-sans: "DM Sans", sans-serif;
+                --nav-h: 72px;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                background: var(--black);
+                color: var(--white);
+                font-family: var(--font-sans);
+                font-size: 16px;
+                line-height: 1.6;
+                overflow-x: hidden;
+            }
+
+            img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            /* ─── SCROLLBAR ────────────────────────────────────────────── */
+            ::-webkit-scrollbar {
+                width: 4px;
+            }
+            ::-webkit-scrollbar-track {
+                background: var(--black);
+            }
+            ::-webkit-scrollbar-thumb {
+                background: var(--gold);
+                border-radius: 2px;
+            }
+
+            /* ─── NAV ──────────────────────────────────────────────────── */
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: var(--nav-h);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 5vw;
+                z-index: 100;
+                transition:
+                    background 0.4s,
+                    backdrop-filter 0.4s;
+            }
+
+            nav.scrolled {
+                background: rgba(13, 13, 13, 0.85);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+            }
+
+            .nav-logo {
+                font-family: var(--font-serif);
+                font-size: 1.4rem;
+                font-weight: 300;
+                letter-spacing: 0.12em;
+                color: var(--white);
+            }
+            .nav-logo span {
+                color: var(--gold);
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 2.5rem;
+                list-style: none;
+            }
+
+            .nav-links a {
+                font-size: 0.78rem;
+                font-weight: 500;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: var(--white);
+                opacity: 0.7;
+                transition:
+                    opacity 0.2s,
+                    color 0.2s;
+            }
+            .nav-links a:hover {
+                opacity: 1;
+                color: var(--gold);
+            }
+
+            /* hamburger */
+            .nav-toggle {
+                display: none;
+                flex-direction: column;
+                gap: 5px;
+                cursor: pointer;
+                padding: 4px;
+            }
+            .nav-toggle span {
+                display: block;
+                width: 24px;
+                height: 1.5px;
+                background: var(--white);
+                transition:
+                    transform 0.3s,
+                    opacity 0.3s;
+            }
+
+            @media (max-width: 768px) {
+                .nav-toggle {
+                    display: flex;
+                }
+                .nav-links {
+                    position: fixed;
+                    inset: 0;
+                    background: var(--black);
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 3rem;
+                    transform: translateX(100%);
+                    transition: transform 0.4s cubic-bezier(0.77, 0, 0.18, 1);
+                }
+                .nav-links.open {
+                    transform: translateX(0);
+                }
+                .nav-links a {
+                    font-size: 1rem;
+                    opacity: 0.85;
+                }
+            }
+
+            /* ─── HERO ─────────────────────────────────────────────────── */
+            #hero {
+                position: relative;
+                height: 100vh;
+                min-height: 600px;
+                display: flex;
+                align-items: flex-end;
+                overflow: hidden;
+            }
+
+            .hero-bg {
+                position: absolute;
+                inset: 0;
+                background: url("https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80")
+                    center center / cover no-repeat;
+                transform: scale(1.08);
+            }
+            .hero-bg::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    to bottom,
+                    rgba(13, 13, 13, 0.1) 0%,
+                    rgba(13, 13, 13, 0.4) 50%,
+                    rgba(13, 13, 13, 0.92) 100%
+                );
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 2;
+                padding: 0 6vw 8vh;
+                max-width: 900px;
+            }
+
+            .hero-label {
+                font-size: 0.72rem;
+                letter-spacing: 0.3em;
+                text-transform: uppercase;
+                color: var(--gold);
+                margin-bottom: 1.5rem;
+                opacity: 0;
+                animation: fadeUp 0.8s 0.3s forwards;
+            }
+
+            .hero-title {
+                font-family: var(--font-serif);
+                font-size: clamp(3rem, 8vw, 7rem);
+                font-weight: 300;
+                line-height: 1.05;
+                letter-spacing: -0.01em;
+                opacity: 0;
+                animation: fadeUp 0.9s 0.5s forwards;
+            }
+            .hero-title em {
+                font-style: italic;
+                color: var(--gold-lt);
+            }
+
+            .hero-sub {
+                margin-top: 2rem;
+                font-size: 1rem;
+                font-weight: 300;
+                color: rgba(247, 244, 239, 0.7);
+                max-width: 480px;
+                opacity: 0;
+                animation: fadeUp 0.8s 0.75s forwards;
+            }
+
+            .hero-cta {
+                display: inline-block;
+                margin-top: 2.8rem;
+                padding: 0.9rem 2.6rem;
+                border: 1px solid var(--gold);
+                color: var(--gold);
+                font-size: 0.78rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                font-weight: 500;
+                transition:
+                    background 0.3s,
+                    color 0.3s;
+                opacity: 0;
+                animation: fadeUp 0.8s 1s forwards;
+            }
+            .hero-cta:hover {
+                background: var(--gold);
+                color: var(--black);
+            }
+
+            .hero-scroll {
+                position: absolute;
+                bottom: 2.5rem;
+                right: 6vw;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+                z-index: 2;
+                opacity: 0;
+                animation: fadeIn 1s 1.4s forwards;
+            }
+            .hero-scroll span {
+                font-size: 0.65rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--muted);
+                writing-mode: vertical-lr;
+            }
+            .scroll-line {
+                width: 1px;
+                height: 60px;
+                background: linear-gradient(
+                    to bottom,
+                    var(--gold),
+                    transparent
+                );
+                animation: lineGrow 1.5s 1.6s ease-out infinite;
+            }
+
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(28px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+            @keyframes lineGrow {
+                0% {
+                    transform: scaleY(0);
+                    transform-origin: top;
+                }
+                50% {
+                    transform: scaleY(1);
+                    transform-origin: top;
+                }
+                100% {
+                    transform: scaleY(0);
+                    transform-origin: bottom;
+                }
+            }
+
+            /* ─── SECTION COMMON ───────────────────────────────────────── */
+            section {
+                padding: 10vh 6vw;
+            }
+
+            .section-label {
+                font-size: 0.7rem;
+                letter-spacing: 0.35em;
+                text-transform: uppercase;
+                color: var(--gold);
+                margin-bottom: 1.2rem;
+            }
+
+            .section-title {
+                font-family: var(--font-serif);
+                font-size: clamp(2.2rem, 5vw, 4.2rem);
+                font-weight: 300;
+                line-height: 1.1;
+            }
+            .section-title em {
+                font-style: italic;
+                color: var(--gold-lt);
+            }
+
+            .gold-line {
+                width: 60px;
+                height: 1px;
+                background: var(--gold);
+                margin: 2rem 0;
+            }
+
+            /* ─── SOBRE MIM ────────────────────────────────────────────── */
+            #sobre {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 6vw;
+                align-items: center;
+                min-height: 90vh;
+            }
+
+            .sobre-img-wrap {
+                position: relative;
+            }
+
+            .sobre-img-frame {
+                position: absolute;
+                top: -2rem;
+                left: -2rem;
+                width: 60%;
+                aspect-ratio: 1;
+                border: 1px solid var(--gold);
+                opacity: 0.35;
+                pointer-events: none;
+            }
+
+            .sobre-img {
+                width: 100%;
+                aspect-ratio: 3/4;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .sobre-accent {
+                position: absolute;
+                bottom: -1.5rem;
+                right: -1.5rem;
+                width: 45%;
+                aspect-ratio: 1;
+                background: var(--gold);
+                opacity: 0.08;
+                pointer-events: none;
+            }
+
+            .sobre-text {
+                padding: 2rem 0;
+            }
+
+            .sobre-text p {
+                font-size: 1.05rem;
+                font-weight: 300;
+                color: rgba(247, 244, 239, 0.75);
+                line-height: 1.9;
+                max-width: 520px;
+            }
+
+            .sobre-quote {
+                margin: 2.5rem 0;
+                padding-left: 1.8rem;
+                border-left: 2px solid var(--gold);
+                font-family: var(--font-serif);
+                font-style: italic;
+                font-size: 1.35rem;
+                font-weight: 300;
+                line-height: 1.5;
+                color: var(--gold-lt);
+            }
+
+            @media (max-width: 900px) {
+                #sobre {
+                    grid-template-columns: 1fr;
+                }
+                .sobre-img-frame {
+                    display: none;
+                }
+            }
+
+            /* ─── PORTFOLIO ────────────────────────────────────────────── */
+            #portfolio {
+                background: var(--gray);
+            }
+
+            .portfolio-header {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 2rem;
+                margin-bottom: 3rem;
+            }
+
+            .filter-tabs {
+                display: flex;
+                gap: 0.8rem;
+                flex-wrap: wrap;
+            }
+            .filter-btn {
+                background: none;
+                border: 1px solid rgba(247, 244, 239, 0.2);
+                color: rgba(247, 244, 239, 0.55);
+                font-family: var(--font-sans);
+                font-size: 0.72rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                padding: 0.5rem 1.2rem;
+                cursor: pointer;
+                transition:
+                    border-color 0.2s,
+                    color 0.2s,
+                    background 0.2s;
+            }
+            .filter-btn.active,
+            .filter-btn:hover {
+                border-color: var(--gold);
+                color: var(--gold);
+            }
+
+            /* masonry grid */
+            .gallery-grid {
+                columns: 3 280px;
+                column-gap: 1rem;
+            }
+
+            .gallery-item {
+                break-inside: avoid;
+                margin-bottom: 1rem;
+                overflow: hidden;
+                position: relative;
+                cursor: pointer;
+            }
+
+            .gallery-item:nth-child(3n + 1) img {
+                height: 420px;
+            }
+            .gallery-item:nth-child(3n + 2) img {
+                height: 280px;
+            }
+            .gallery-item:nth-child(3n) img {
+                height: 360px;
+            }
+
+            .gallery-item img {
+                width: 100%;
+                object-fit: cover;
+                transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                display: block;
+            }
+
+            .gallery-overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(13, 13, 13, 0.65);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-end;
+                padding: 1.5rem;
+                opacity: 0;
+                transition: opacity 0.4s;
+            }
+
+            .gallery-overlay span {
+                font-family: var(--font-serif);
+                font-style: italic;
+                font-size: 1.1rem;
+                color: var(--white);
+                transform: translateY(12px);
+                transition: transform 0.4s;
+            }
+            .gallery-overlay small {
+                font-size: 0.68rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--gold);
+                margin-top: 0.3rem;
+                transform: translateY(12px);
+                transition: transform 0.45s;
+            }
+
+            .gallery-item:hover img {
+                transform: scale(1.06);
+            }
+            .gallery-item:hover .gallery-overlay {
+                opacity: 1;
+            }
+            .gallery-item:hover .gallery-overlay span,
+            .gallery-item:hover .gallery-overlay small {
+                transform: translateY(0);
+            }
+
+            .gallery-item.hidden {
+                display: none;
+            }
+
+            /* ─── SERVIÇOS ─────────────────────────────────────────────── */
+            #servicos {
+                position: relative;
+            }
+
+            .servicos-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+                margin-top: 4rem;
+            }
+
+            .card {
+                background: var(--gray);
+                border: 1px solid rgba(247, 244, 239, 0.07);
+                padding: 3rem 2.2rem;
+                position: relative;
+                transition:
+                    transform 0.3s,
+                    border-color 0.3s;
+            }
+            .card:hover {
+                transform: translateY(-6px);
+                border-color: rgba(201, 168, 76, 0.3);
+            }
+
+            .card.featured {
+                background: var(--gold);
+                border-color: var(--gold);
+                color: var(--black);
+            }
+            .card.featured .card-badge {
+                display: block;
+            }
+            .card.featured .card-price,
+            .card.featured .card-name {
+                color: var(--black);
+            }
+            .card.featured .card-desc,
+            .card.featured .card-list li {
+                color: rgba(13, 13, 13, 0.75);
+            }
+            .card.featured .card-list li::before {
+                background: var(--black);
+            }
+            .card.featured .card-btn {
+                background: var(--black);
+                color: var(--gold);
+                border-color: var(--black);
+            }
+            .card.featured .card-btn:hover {
+                background: transparent;
+                color: var(--black);
+                border-color: var(--black);
+            }
+
+            .card-badge {
+                display: none;
+                position: absolute;
+                top: -1px;
+                right: 2rem;
+                background: var(--black);
+                color: var(--gold);
+                font-size: 0.62rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                font-weight: 500;
+                padding: 0.35rem 0.8rem;
+            }
+
+            .card-name {
+                font-family: var(--font-serif);
+                font-size: 1.6rem;
+                font-weight: 400;
+                letter-spacing: 0.03em;
+                margin-bottom: 0.5rem;
+                color: var(--white);
+            }
+
+            .card-price {
+                font-family: var(--font-serif);
+                font-size: 2.4rem;
+                font-weight: 300;
+                color: var(--gold);
+                line-height: 1;
+                margin-bottom: 1rem;
+            }
+            .card-price sub {
+                font-size: 0.9rem;
+                vertical-align: baseline;
+            }
+
+            .card-desc {
+                font-size: 0.88rem;
+                font-weight: 300;
+                color: rgba(247, 244, 239, 0.6);
+                margin-bottom: 1.8rem;
+                line-height: 1.7;
+            }
+
+            .card-list {
+                list-style: none;
+                margin-bottom: 2.5rem;
+            }
+            .card-list li {
+                font-size: 0.85rem;
+                color: rgba(247, 244, 239, 0.7);
+                padding: 0.5rem 0;
+                border-bottom: 1px solid rgba(247, 244, 239, 0.07);
+                display: flex;
+                align-items: center;
+                gap: 0.7rem;
+            }
+            .card-list li::before {
+                content: "";
+                display: block;
+                width: 5px;
+                height: 5px;
+                background: var(--gold);
+                border-radius: 50%;
+                flex-shrink: 0;
+            }
+
+            .card-btn {
+                display: inline-block;
+                width: 100%;
+                text-align: center;
+                padding: 0.85rem;
+                border: 1px solid var(--gold);
+                color: var(--gold);
+                font-size: 0.75rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                font-weight: 500;
+                cursor: pointer;
+                background: none;
+                font-family: var(--font-sans);
+                transition:
+                    background 0.3s,
+                    color 0.3s;
+            }
+            .card-btn:hover {
+                background: var(--gold);
+                color: var(--black);
+            }
+
+            @media (max-width: 900px) {
+                .servicos-grid {
+                    grid-template-columns: 1fr;
+                    max-width: 480px;
+                }
+            }
+
+            /* ─── DEPOIMENTOS ──────────────────────────────────────────── */
+            #depoimentos {
+                background: var(--gray);
+                text-align: center;
+            }
+
+            .dep-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+                margin-top: 3.5rem;
+            }
+
+            .dep-card {
+                padding: 2.5rem 2rem;
+                border: 1px solid rgba(247, 244, 239, 0.06);
+                position: relative;
+            }
+
+            .dep-card::before {
+                content: "\201C";
+                font-family: var(--font-serif);
+                font-size: 5rem;
+                line-height: 0.7;
+                color: var(--gold);
+                opacity: 0.25;
+                position: absolute;
+                top: 1.2rem;
+                left: 1.5rem;
+            }
+
+            .dep-text {
+                font-family: var(--font-serif);
+                font-style: italic;
+                font-size: 1.05rem;
+                font-weight: 300;
+                line-height: 1.8;
+                color: rgba(247, 244, 239, 0.8);
+                margin-bottom: 1.5rem;
+            }
+
+            .dep-author {
+                font-size: 0.75rem;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: var(--gold);
+            }
+
+            @media (max-width: 900px) {
+                .dep-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* ─── CONTATO ──────────────────────────────────────────────── */
+            #contato {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0;
+                min-height: 60vh;
+            }
+
+            .contato-img {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .contato-text {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding: 8vh 7vw;
+            }
+
+            .contato-text p {
+                font-size: 1rem;
+                font-weight: 300;
+                color: rgba(247, 244, 239, 0.65);
+                max-width: 400px;
+                margin: 1.5rem 0 2.5rem;
+                line-height: 1.9;
+            }
+
+            .contato-btn {
+                display: inline-block;
+                padding: 1rem 2.8rem;
+                background: var(--gold);
+                color: var(--black);
+                font-size: 0.78rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                font-weight: 500;
+                transition: background 0.3s;
+                align-self: flex-start;
+            }
+            .contato-btn:hover {
+                background: var(--gold-lt);
+            }
+
+            @media (max-width: 768px) {
+                #contato {
+                    grid-template-columns: 1fr;
+                }
+                .contato-img {
+                    min-height: 300px;
+                }
+            }
+
+            /* ─── FOOTER ───────────────────────────────────────────────── */
+            footer {
+                background: #080808;
+                padding: 4rem 6vw 2.5rem;
+                border-top: 1px solid rgba(201, 168, 76, 0.12);
+            }
+
+            .footer-inner {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 2rem;
+                margin-bottom: 3rem;
+            }
+
+            .footer-brand .nav-logo {
+                font-size: 1.6rem;
+            }
+
+            .footer-brand p {
+                margin-top: 0.8rem;
+                font-size: 0.82rem;
+                font-weight: 300;
+                color: var(--muted);
+                max-width: 240px;
+                line-height: 1.7;
+            }
+
+            .footer-socials {
+                display: flex;
+                gap: 1.2rem;
+            }
+
+            .social-icon {
+                width: 42px;
+                height: 42px;
+                border: 1px solid rgba(247, 244, 239, 0.12);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition:
+                    border-color 0.2s,
+                    background 0.2s;
+            }
+            .social-icon:hover {
+                border-color: var(--gold);
+                background: rgba(201, 168, 76, 0.08);
+            }
+            .social-icon svg {
+                width: 18px;
+                height: 18px;
+                fill: var(--white);
+                opacity: 0.7;
+            }
+
+            .footer-bottom {
+                border-top: 1px solid rgba(247, 244, 239, 0.06);
+                padding-top: 1.5rem;
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            .footer-bottom span {
+                font-size: 0.72rem;
+                color: var(--muted);
+                letter-spacing: 0.05em;
+            }
+
+            /* ─── WHATSAPP ─────────────────────────────────────────────── */
+            .whatsapp-btn {
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                width: 56px;
+                height: 56px;
+                background: #25d366;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 200;
+                box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+                transition:
+                    transform 0.3s,
+                    box-shadow 0.3s;
+                cursor: pointer;
+            }
+            .whatsapp-btn:hover {
+                transform: scale(1.1);
+                box-shadow: 0 6px 28px rgba(37, 211, 102, 0.5);
+            }
+            .whatsapp-btn svg {
+                width: 28px;
+                height: 28px;
+                fill: #fff;
+            }
+
+            .whatsapp-btn::before {
+                content: "";
+                position: absolute;
+                inset: -6px;
+                border-radius: 50%;
+                border: 2px solid rgba(37, 211, 102, 0.4);
+                animation: pulse 2s ease-out infinite;
+            }
+            @keyframes pulse {
+                0% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(1.4);
+                    opacity: 0;
+                }
+            }
+
+            /* ─── LIGHTBOX ─────────────────────────────────────────────── */
+            .lightbox {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(13, 13, 13, 0.97);
+                z-index: 300;
+                align-items: center;
+                justify-content: center;
+            }
+            .lightbox.open {
+                display: flex;
+            }
+
+            .lightbox img {
+                max-width: 90vw;
+                max-height: 90vh;
+                width: auto;
+                height: auto;
+                object-fit: contain;
+            }
+
+            .lightbox-close {
+                position: absolute;
+                top: 1.5rem;
+                right: 2rem;
+                font-size: 2rem;
+                color: var(--white);
+                cursor: pointer;
+                opacity: 0.6;
+                transition: opacity 0.2s;
+                background: none;
+                border: none;
+                font-family: var(--font-sans);
+            }
+            .lightbox-close:hover {
+                opacity: 1;
+            }
+
+            /* ─── AOS ──────────────────────────────────────────────────── */
+            [data-aos] {
+                pointer-events: none;
+            }
+            [data-aos].aos-animate {
+                pointer-events: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- ══════════════ NAV ══════════════ -->
+        <nav id="main-nav">
+            <a href="#hero" class="nav-logo">Carina<span>.</span>Oliveira</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#sobre" onclick="closeMenu()">Sobre</a></li>
+                <li>
+                    <a href="#portfolio" onclick="closeMenu()">Portfólio</a>
+                </li>
+                <li><a href="#servicos" onclick="closeMenu()">Serviços</a></li>
+                <li>
+                    <a href="#depoimentos" onclick="closeMenu()">Depoimentos</a>
+                </li>
+                <li><a href="#contato" onclick="closeMenu()">Contato</a></li>
+            </ul>
+            <div class="nav-toggle" id="nav-toggle" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+
+        <!-- ══════════════ HERO ══════════════ -->
+        <section id="hero">
+            <div class="hero-bg" id="hero-bg"></div>
+            <div class="hero-content">
+                <p class="hero-label">
+                    Aniversário &middot; Pré-Wedding &middot; Casamento Civil e
+                    Religioso
+                </p>
+                <h1 class="hero-title">
+                    Eu fotografo o que<br />
+                    <em>palavras não</em><br />
+                    conseguem dizer.
+                </h1>
+                <p class="hero-sub">
+                    Momentos que existem uma única vez. Emoções que merecem
+                    durar para sempre. É isso que eu preservo.
+                </p>
+                <a href="#contato" class="hero-cta">Reserve sua data</a>
+            </div>
+            <div class="hero-scroll">
+                <div class="scroll-line"></div>
+                <span>scroll</span>
+            </div>
+        </section>
+
+        <!-- ══════════════ SOBRE MIM ══════════════ -->
+        <section id="sobre">
+            <div
+                class="sobre-img-wrap"
+                data-aos="fade-right"
+                data-aos-duration="900"
+            >
+                <div class="sobre-img-frame"></div>
+                <div class="sobre-img">
+                    <img
+                        src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80"
+                        alt="Carina Oliveira — fotógrafa de casamentos"
+                    />
+                </div>
+                <div class="sobre-accent"></div>
+            </div>
+
+            <div
+                class="sobre-text"
+                data-aos="fade-left"
+                data-aos-duration="900"
+                data-aos-delay="150"
+            >
+                <p class="section-label">Sobre mim</p>
+                <h2 class="section-title">
+                    Por trás de<br /><em>cada imagem</em>,<br />uma história
+                    real.
+                </h2>
+                <div class="gold-line"></div>
+                <p>
+                    Sou Carina Oliveira, fotógrafa apaixonada por registrar
+                    momentos únicos — aniversários, ensaios pré-wedding e
+                    casamentos civis e religiosos. Meu trabalho nasceu de uma
+                    crença simples: que cada história merece ser contada com
+                    verdade, beleza e cuidado.
+                </p>
+                <br />
+                <p>
+                    Não acredito em poses forçadas. Acredito no riso espontâneo,
+                    na lágrima disfarçada, no olhar que diz tudo. Estou presente
+                    — mas nunca intrusiva — para capturar esses fragmentos de
+                    eternidade que fazem o seu álbum ser único no mundo.
+                </p>
+                <blockquote class="sobre-quote">
+                    "A fotografia é a única linguagem que pode ser entendida em
+                    qualquer lugar do mundo."
+                </blockquote>
+                <a
+                    href="#contato"
+                    class="hero-cta"
+                    style="opacity: 1; animation: none"
+                    >Vamos conversar</a
+                >
+            </div>
+        </section>
+
+        <!-- ══════════════ PORTFÓLIO ══════════════ -->
+        <section id="portfolio">
+            <div class="portfolio-header" data-aos="fade-up">
+                <div>
+                    <p class="section-label">Portfólio</p>
+                    <h2 class="section-title">
+                        Histórias que<br /><em>eu já contei</em>
+                    </h2>
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">
+                        Todos
+                    </button>
+                    <button class="filter-btn" data-filter="aniversario">
+                        Aniversário
+                    </button>
+                    <button class="filter-btn" data-filter="preWedding">
+                        Pré-Wedding
+                    </button>
+                    <button class="filter-btn" data-filter="casamento">
+                        Casamento
+                    </button>
+                </div>
+            </div>
+
+            <div class="gallery-grid" id="gallery">
+                <div
+                    class="gallery-item"
+                    data-cat="aniversario"
+                    data-aos="fade-up"
+                    data-aos-delay="0"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=75"
+                        alt="Aniversário especial"
+                    />
+                    <div class="gallery-overlay">
+                        <span>Aniversário de 15 Anos</span
+                        ><small>Aniversário</small>
+                    </div>
+                </div>
+
+                <div
+                    class="gallery-item"
+                    data-cat="preWedding"
+                    data-aos="fade-up"
+                    data-aos-delay="60"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600&q=75"
+                        alt="Ensaio pré-wedding"
+                    />
+                    <div class="gallery-overlay">
+                        <span>Ana &amp; Pedro</span><small>Pré-Wedding</small>
+                    </div>
+                </div>
+
+                <div
+                    class="gallery-item"
+                    data-cat="casamento"
+                    data-aos="fade-up"
+                    data-aos-delay="120"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&q=75"
+                        alt="Casamento religioso"
+                    />
+                    <div class="gallery-overlay">
+                        <span>Casamento na Igreja</span><small>Casamento</small>
+                    </div>
+                </div>
+
+                <div
+                    class="gallery-item"
+                    data-cat="aniversario"
+                    data-aos="fade-up"
+                    data-aos-delay="0"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=75"
+                        alt="Celebração de aniversário"
+                    />
+                    <div class="gallery-overlay">
+                        <span>Bodas de Ouro</span><small>Aniversário</small>
+                    </div>
+                </div>
+
+                <div
+                    class="gallery-item"
+                    data-cat="preWedding"
+                    data-aos="fade-up"
+                    data-aos-delay="60"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=75"
+                        alt="Ensaio externo"
+                    />
+                    <div class="gallery-overlay">
+                        <span>Marina &amp; Lucas</span
+                        ><small>Pré-Wedding</small>
+                    </div>
+                </div>
+
+                <div
+                    class="gallery-item"
+                    data-cat="casamento"
+                    data-aos="fade-up"
+                    data-aos-delay="120"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=75"
+                        alt="Casamento civil"
+                    />
+                    <div class="gallery-overlay">
+                        <span>Casamento Civil</span><small>Casamento</small>
+                    </div>
+                </div>
+
+                <div
+                    class="gallery-item"
+                    data-cat="aniversario"
+                    data-aos="fade-up"
+                    data-aos-delay="0"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=600&q=75"
+                        alt="Detalhes do aniversário"
+                    />
+                    <div class="gallery-overlay">
+                        <span>Detalhes &amp; Flores</span
+                        ><small>Aniversário</small>
+                    </div>
+                </div>
+
+                <div
+                    class="gallery-item"
+                    data-cat="preWedding"
+                    data-aos="fade-up"
+                    data-aos-delay="60"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=75"
+                        alt="Casal na natureza"
+                    />
+                    <div class="gallery-overlay">
+                        <span>Clara &amp; Rafael</span
+                        ><small>Pré-Wedding</small>
+                    </div>
+                </div>
+
+                <div
+                    class="gallery-item"
+                    data-cat="casamento"
+                    data-aos="fade-up"
+                    data-aos-delay="120"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600&q=75"
+                        alt="Festa de casamento"
+                    />
+                    <div class="gallery-overlay">
+                        <span>Confete &amp; Alegria</span
+                        ><small>Casamento</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ SERVIÇOS ══════════════ -->
+        <section id="servicos">
+            <div data-aos="fade-up">
+                <p class="section-label">Serviços</p>
+                <h2 class="section-title">
+                    Escolha o pacote<br /><em>perfeito para vocês</em>
+                </h2>
+                <div class="gold-line"></div>
+            </div>
+
+            <div class="servicos-grid">
+                <!-- Pacote Essencial -->
+                <div class="card" data-aos="fade-up" data-aos-delay="0">
+                    <p class="card-name">Essencial</p>
+                    <p class="card-price"><sub>a partir de </sub>R$4.800</p>
+                    <p class="card-desc">
+                        Para aniversários e casamentos civis íntimos onde cada
+                        detalhe importa tanto quanto a emoção.
+                    </p>
+                    <ul class="card-list">
+                        <li>6 horas de cobertura fotográfica</li>
+                        <li>1 fotógrafa + assistente</li>
+                        <li>300 fotos editadas em alta resolução</li>
+                        <li>Galeria online privada</li>
+                        <li>Entrega em até 45 dias</li>
+                    </ul>
+                    <button
+                        class="card-btn"
+                        onclick="openWhatsApp('Essencial')"
+                    >
+                        Quero saber mais
+                    </button>
+                </div>
+
+                <!-- Pacote Memória — DESTAQUE -->
+                <div
+                    class="card featured"
+                    data-aos="fade-up"
+                    data-aos-delay="100"
+                >
+                    <div class="card-badge">Mais Popular</div>
+                    <p class="card-name">Memória</p>
+                    <p class="card-price"><sub>a partir de </sub>R$8.200</p>
+                    <p class="card-desc">
+                        Cobertura completa do seu casamento civil ou religioso —
+                        e um álbum que conta toda a história.
+                    </p>
+                    <ul class="card-list">
+                        <li>10 horas de cobertura fotográfica</li>
+                        <li>2 fotógrafas</li>
+                        <li>600 fotos editadas em alta resolução</li>
+                        <li>Álbum impresso 30x30 (30 spreads)</li>
+                        <li>Galeria online privada</li>
+                        <li>Teaser de 20 fotos em 7 dias</li>
+                        <li>Entrega em até 60 dias</li>
+                    </ul>
+                    <button class="card-btn" onclick="openWhatsApp('Memória')">
+                        Quero saber mais
+                    </button>
+                </div>
+
+                <!-- Pacote Eternidade -->
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <p class="card-name">Eternidade</p>
+                    <p class="card-price"><sub>a partir de </sub>R$13.500</p>
+                    <p class="card-desc">
+                        Experiência completa — do ensaio pré-wedding ao
+                        casamento civil e religioso, do making-of à última
+                        dança.
+                    </p>
+                    <ul class="card-list">
+                        <li>Making-of + cerimônia + festa (full day)</li>
+                        <li>2 fotógrafas dedicadas</li>
+                        <li>1.000+ fotos editadas em alta resolução</li>
+                        <li>Álbum de luxo 40x40 (50 spreads)</li>
+                        <li>Ensaio pré-wedding incluso</li>
+                        <li>Galeria online + USB personalizado</li>
+                        <li>Entrega prioritária em até 45 dias</li>
+                    </ul>
+                    <button
+                        class="card-btn"
+                        onclick="openWhatsApp('Eternidade')"
+                    >
+                        Quero saber mais
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ DEPOIMENTOS ══════════════ -->
+        <section id="depoimentos">
+            <div data-aos="fade-up">
+                <p class="section-label">Depoimentos</p>
+                <h2 class="section-title">
+                    O que os casais<br /><em>dizem por aí</em>
+                </h2>
+            </div>
+
+            <div class="dep-grid">
+                <div class="dep-card" data-aos="fade-up" data-aos-delay="0">
+                    <p class="dep-text">
+                        A Carina captou exatamente o que a gente sentia. Quando
+                        abrimos o álbum, choramos de novo — de alegria. São
+                        fotos que vão aquecer nosso coração para sempre.
+                    </p>
+                    <p class="dep-author">
+                        Ana &amp; Pedro &middot; Casamento em março de 2024
+                    </p>
+                </div>
+
+                <div class="dep-card" data-aos="fade-up" data-aos-delay="100">
+                    <p class="dep-text">
+                        Ela é discreta, presente e tem um olhar único. Nossa
+                        cerimônia foi íntima, com poucas pessoas — e ainda
+                        assim, o álbum parece de cinema. Recomendo de olhos
+                        fechados.
+                    </p>
+                    <p class="dep-author">
+                        Marina &amp; Lucas &middot; Casamento em setembro de
+                        2024
+                    </p>
+                </div>
+
+                <div class="dep-card" data-aos="fade-up" data-aos-delay="200">
+                    <p class="dep-text">
+                        Desde o ensaio pré-wedding, a gente se sentiu
+                        completamente à vontade. No dia do casamento, esquecemos
+                        que havia uma câmera ali — e esse é o maior elogio que
+                        posso dar.
+                    </p>
+                    <p class="dep-author">
+                        Clara &amp; Rafael &middot; Casamento em janeiro de 2025
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ CONTATO ══════════════ -->
+        <section id="contato" style="padding: 0">
+            <div class="contato-img" data-aos="fade-right">
+                <img
+                    src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=900&q=80"
+                    alt="Casal de casamento"
+                    style="height: 100%; min-height: 500px"
+                />
+            </div>
+            <div class="contato-text" data-aos="fade-left" data-aos-delay="150">
+                <p class="section-label">Contato</p>
+                <h2 class="section-title">
+                    Vamos contar<br /><em>a sua história?</em>
+                </h2>
+                <p>
+                    Cada data é reservada com exclusividade. Datas de 2025 e
+                    2026 já estão sendo agendadas. Entre em contato para
+                    verificar a disponibilidade e receber uma proposta
+                    personalizada para o seu grande dia.
+                </p>
+                <a
+                    href="#"
+                    class="contato-btn"
+                    onclick="
+                        openWhatsApp('Proposta');
+                        return false;
+                    "
+                    >Reserve sua data agora</a
+                >
+            </div>
+        </section>
+
+        <!-- ══════════════ FOOTER ══════════════ -->
+        <footer>
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="#hero" class="nav-logo"
+                        >Carina<span>.</span>Oliveira</a
+                    >
+                    <p>
+                        Fotografando amor e emoção no Rio de Janeiro e em todo o
+                        Brasil.
+                    </p>
+                </div>
+                <div class="footer-socials">
+                    <a
+                        href="https://www.instagram.com/carinafotografa.ofc/"
+                        target="_blank"
+                        rel="noopener"
+                        class="social-icon"
+                        aria-label="Instagram"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                            />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Pinterest">
+                        <svg
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"
+                            />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span
+                    >&copy; 2025 Carina Oliveira Fotografia &middot; Todos os
+                    direitos reservados</span
+                >
+                <span>Feito com amor e luz natural</span>
+            </div>
+        </footer>
+
+        <!-- ══════════════ WHATSAPP ══════════════ -->
+        <a
+            class="whatsapp-btn"
+            href="https://wa.me/5521973045921"
+            target="_blank"
+            rel="noopener"
+            aria-label="WhatsApp"
+        >
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"
+                />
+            </svg>
+        </a>
+
+        <!-- ══════════════ LIGHTBOX ══════════════ -->
+        <div class="lightbox" id="lightbox">
+            <button class="lightbox-close" onclick="closeLightbox()">
+                &#215;
+            </button>
+            <img src="" alt="" id="lightbox-img" />
+        </div>
+
+        <!-- ══════════════ SCRIPTS ══════════════ -->
+        <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+        <script>
+            // Init AOS
+            AOS.init({
+                duration: 800,
+                easing: "ease-out-cubic",
+                once: true,
+                offset: 60,
+            });
+
+            // Nav scroll shadow
+            const nav = document.getElementById("main-nav");
+            window.addEventListener(
+                "scroll",
+                () => {
+                    nav.classList.toggle("scrolled", window.scrollY > 60);
+                },
+                { passive: true },
+            );
+
+            // Nav hamburger
+            function toggleMenu() {
+                document.getElementById("nav-links").classList.toggle("open");
+            }
+            function closeMenu() {
+                document.getElementById("nav-links").classList.remove("open");
+            }
+
+            // Parallax hero
+            const heroBg = document.getElementById("hero-bg");
+            window.addEventListener(
+                "scroll",
+                () => {
+                    if (window.scrollY < window.innerHeight) {
+                        heroBg.style.transform =
+                            "scale(1.08) translateY(" +
+                            window.scrollY * 0.25 +
+                            "px)";
+                    }
+                },
+                { passive: true },
+            );
+
+            // Gallery filter
+            document.querySelectorAll(".filter-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    document
+                        .querySelectorAll(".filter-btn")
+                        .forEach(function (b) {
+                            b.classList.remove("active");
+                        });
+                    btn.classList.add("active");
+                    var filter = btn.dataset.filter;
+                    document
+                        .querySelectorAll(".gallery-item")
+                        .forEach(function (item) {
+                            if (
+                                filter === "all" ||
+                                item.dataset.cat === filter
+                            ) {
+                                item.classList.remove("hidden");
+                            } else {
+                                item.classList.add("hidden");
+                            }
+                        });
+                });
+            });
+
+            // Lightbox
+            var lightbox = document.getElementById("lightbox");
+            var lightboxImg = document.getElementById("lightbox-img");
+
+            document.querySelectorAll(".gallery-item").forEach(function (item) {
+                item.addEventListener("click", function () {
+                    var src = item.querySelector("img").src;
+                    var alt = item.querySelector("img").alt;
+                    lightboxImg.src = src.replace("w=600", "w=1400");
+                    lightboxImg.alt = alt;
+                    lightbox.classList.add("open");
+                    document.body.style.overflow = "hidden";
+                });
+            });
+
+            function closeLightbox() {
+                lightbox.classList.remove("open");
+                document.body.style.overflow = "";
+            }
+
+            lightbox.addEventListener("click", function (e) {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") closeLightbox();
+            });
+
+            // WhatsApp helper
+            function openWhatsApp(pkg) {
+                var msg = encodeURIComponent(
+                    'Olá, Carina! Vi seu trabalho e tenho interesse no pacote "' +
+                        pkg +
+                        '". Pode me enviar mais informações?',
+                );
+                window.open(
+                    "https://wa.me/5521973045921?text=" + msg,
+                    "_blank",
+                    "noopener",
+                );
+            }
+        </script>
+    </body>
+</html>
